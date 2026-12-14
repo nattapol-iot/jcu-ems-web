@@ -20,6 +20,7 @@ var rt = {
 
 <script setup>
 import { computed, ref, watch } from 'vue'
+import AcTemperatureHistory from './AcTemperatureHistory.vue'
 import BmsChart from '../components/bms/BmsChart.vue'
 import BmsQualityChip from '../components/bms/BmsQualityChip.vue'
 import BmsRangeBar from '../components/bms/BmsRangeBar.vue'
@@ -313,16 +314,24 @@ const rr = computed(() =>
       }
     }),
 )
-const ir = ['8h', '24h', '7d', 'custom']
+const historyOpen = ref(false)
+function showHistory(id) {
+  B.trend = id
+  historyOpen.value = true
+}
+const supportsRoom = computed(() => Se[D[B.trend].profile].roomTemp.read !== false)
+const ir = ['1h', '8h', '24h', '7d', '30d', 'custom']
 if (!ir.includes(B.preset)) B.preset = '24h'
 const $ = computed(() => {
   const e = Ve(B, 'clock', 0, K.value)
   return {
     ...e,
-    step: Math.max(k, Math.round((e.to - e.from) / 360 / k) * k),
+    step: k * ( {'1h': 1, '8h': 1, '24h': 5, '7d': 30, '30d': 120}[B.preset]
+      ?? Math.max(1, Math.ceil((e.to - e.from) / 360 / k)) ),
   }
 })
 const ar = computed(() => {
+  if (!supportsRoom.value) return { rt: [], sp: [], pw: [] }
   const e = (e) => Ln.hist(B.trend, e, $.value.from, $.value.to, $.value.step)
   return {
     rt: e('roomTemp'),
@@ -336,20 +345,20 @@ const or = computed(() => {
     ? null
     : {
         kind: 'line',
-        key: `hv-${B.trend}-${B.preset}`,
+        key: `hv-${B.trend}-${B.preset === 'custom' ? [B.dFrom, B.tFrom, B.dTo, B.tTo].join('-') : B.preset}`,
         from: $.value.from,
         to: $.value.to,
         area: true,
         aria: `${B.trend} Room temp vs Setpoint`,
         series: [
           {
-            name: 'Room temp',
+            name: t('hvac.roomHistory'),
             unit: '°C',
             color: 'var(--ch-1)',
             points: e.rt,
           },
           {
-            name: 'Setpoint',
+            name: t('hvac.target'),
             unit: '°C',
             color: 'var(--ch-4)',
             step: true,
@@ -372,18 +381,24 @@ const or = computed(() => {
   <div class="pg-fit">
     <div class="page-head">
       <div>
-        <h1>{{ t('hvac.title') }}</h1>
-        <p>
+        <h1>{{ t(historyOpen ? 'hvac.history' : 'hvac.title') }}</h1>
+        <p v-if="historyOpen">{{t('topbar.simulated')}} · {{t('bms.timezone')}}</p>
+        <p v-else>
           {{ t('hvac.sub', { n: W.length }) }}<span data-demo-only=""> · </span>
           <span class="tag mock">{{ t('topbar.simulated') }}</span>
         </p>
       </div>
       <div class="right row wrap">
-        <button type="button" class="btn" @click="V.gotoPath('/monitoring/floor-plan')">
+        <button type="button" class="btn history-toggle" :class="{'btn-primary': !historyOpen}" @click="historyOpen = !historyOpen">
+          <IconTrend class="ic ic-sm" aria-hidden="true" />{{ t(historyOpen ? 'hvac.back' : 'hvac.history') }}
+        </button>
+        <button v-if="!historyOpen" type="button" class="btn" @click="V.gotoPath('/monitoring/floor-plan')">
           <IconFloor class="ic ic-sm" aria-hidden="true" />{{ t('hvac.plan2d') }}</button>
       </div>
     </div>
-    <template v-if="snapshot &amp;&amp; model">
+    <AcTemperatureHistory v-if="historyOpen && snapshot && model" :state="B" :units="W" :presets="ir"
+      :now="K" :supported="supportsRoom" :spec="or" :step-minutes="$.step / k" />
+    <template v-else-if="snapshot &amp;&amp; model">
       <section class="card hv-stats" :aria-label="t('hvac.title')">
         <div class="hs" :class="X.unk.length ? 'k-unknown' : X.badN ? 'k-warn' : 'k-ok'">
           <span class="hs-l">
@@ -569,6 +584,10 @@ const or = computed(() => {
                           <b class="mono">{{ i.d.id }}</b>
                           <span class="ell">{{ i.d.name }}</span>
                         </button>
+                        <button v-if="i.hasRoom" type="button" class="icon-btn sm unit-history"
+                          :aria-label="i.d.id + ' · ' + t('hvac.history')" :title="t('hvac.history')" @click="showHistory(i.d.id)">
+                          <IconTrend class="ic ic-sm" aria-hidden="true" />
+                        </button>
                         <BmsStatusChip :status="i.st.status" :label="i.st.status === 'running' ? t('hvac.on') : undefined" />
                       </header>
                       <div class="hvc2-b">
@@ -726,7 +745,8 @@ const or = computed(() => {
           <section class="card fill hv-trend">
             <div class="card-h">
               <h2>
-                <IconTrend class="ic ic-sm" aria-hidden="true" /> Trend</h2>
+                <IconTrend class="ic ic-sm" aria-hidden="true" />{{t('hvac.history')}}</h2>
+              <button type="button" class="btn btn-sm right" @click="historyOpen = true">{{t('hvac.readings')}} ↗</button>
             </div>
             <div class="card-b hv-tr-b">
               <div class="row wrap" style="gap: 8px; margin-bottom: 8px">
@@ -737,13 +757,14 @@ const or = computed(() => {
               </div>
               <BmsRangeBar :state="B" :presets="ir" mode="clock" :now="K" />
               <div class="hv-tr-c" style="margin-top: 8px">
-                <template v-if="or">
+                <p v-if="!supportsRoom" class="muted">{{ t('hvac.unsupported') }}</p>
+                <template v-else-if="or">
                   <BmsChart :spec="or" :height="170" fill />
                   <div class="chart-legend" style="margin-top: 6px">
                     <span>
-                      <span class="sw" style="background: var(--ch-1)"></span>Room temp</span>
+                      <span class="sw" style="background: var(--ch-1)"></span>{{t('hvac.roomHistory')}}</span>
                     <span>
-                      <span class="sw dash" style="border-color: var(--ch-4)"></span>Setpoint</span>
+                      <span class="sw dash" style="border-color: var(--ch-4)"></span>{{t('hvac.target')}}</span>
                     <span>
                       <span class="sw" style="background: var(--st-run)"></span>On/Off</span>
                     <span class="muted">
