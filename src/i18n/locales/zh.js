@@ -1229,6 +1229,10 @@ const zh = {
     },
   },
   hvac: {
+    addCompare: '添加对比设备',
+    compareLimit: '最多对比4台',
+    removeUnit: '移除',
+    singleUnit: '单台显示',
     history: '温度历史',
     back: '返回监控',
     roomHistory: '室温',

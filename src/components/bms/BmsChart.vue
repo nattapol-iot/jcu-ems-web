@@ -43,7 +43,7 @@ function PE(e, t) {
     }
   })
   const f = []
-  const p = e.series[0]?.points ?? []
+  const p = e.gapPoints ?? e.series[0]?.points ?? []
   let m = null
   p.forEach((e, r) => {
     if ((e.v == null && m == null && (m = r), (e.v != null || r === p.length - 1) && m != null)) {

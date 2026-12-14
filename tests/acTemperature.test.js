@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { temperatureRows, temperatureStats } from '../src/lib/acTemperature.js'
+import { alignTemperatures, temperatureRows, temperatureStats } from '../src/lib/acTemperature.js'
 
 test('match samples by time, preserve gaps and show newest first in Bangkok', () => {
   const rows = temperatureRows(
@@ -34,4 +34,33 @@ test('no valid temperature does not produce zero degrees', () => {
   assert.equal(temperatureStats([{ room: null }, { room: NaN }]), null)
   assert.equal(temperatureStats([]), null)
   assert.equal(temperatureRows([{ t: 0, v: 22 }], [], [])[0].delta, null)
+})
+
+test('compare units on a shared timeline without filling gaps or changing averages', () => {
+  const [a, b, c] = alignTemperatures([
+    {
+      points: [
+        { t: 120000, v: 26 },
+        { t: 0, v: 22 },
+      ],
+    },
+    {
+      points: [
+        { t: 60000, v: 25 },
+        { t: 120000, v: null },
+      ],
+    },
+    { points: [] },
+  ])
+  assert.deepEqual(
+    a.points.map((p) => p.v),
+    [22, null, 26],
+  )
+  assert.deepEqual(
+    b.points.map((p) => p.v),
+    [null, 25, null],
+  )
+  assert.equal(a.stats.mean, 24)
+  assert.equal(b.stats.count, 1)
+  assert.equal(c.stats, null)
 })

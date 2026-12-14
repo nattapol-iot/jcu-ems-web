@@ -1239,6 +1239,10 @@ const th = {
     },
   },
   hvac: {
+    addCompare: 'เพิ่มเครื่องเปรียบเทียบ',
+    compareLimit: 'เทียบได้สูงสุด 4 เครื่อง',
+    removeUnit: 'นำออก',
+    singleUnit: 'ดูเครื่องเดียว',
     history: 'อุณหภูมิย้อนหลัง',
     back: 'กลับไปหน้าควบคุม',
     roomHistory: 'อุณหภูมิห้อง',

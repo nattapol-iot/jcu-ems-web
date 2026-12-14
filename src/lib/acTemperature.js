@@ -27,3 +27,13 @@ export function temperatureStats(rows) {
     max: valid.reduce((a, b) => (a.room >= b.room ? a : b)),
   }
 }
+
+// Match timestamps rather than array positions when one unit has missing samples.
+export function alignTemperatures(series) {
+  const times = [...new Set(series.flatMap((s) => s.points.map((p) => p.t)))].sort((a, b) => a - b)
+  return series.map((s) => {
+    const samples = new Map(s.points.map((p) => [p.t, p.v]))
+    const points = times.map((t) => ({ t, v: samples.get(t) ?? null }))
+    return { ...s, points, stats: temperatureStats(temperatureRows(points, [], [])) }
+  })
+}

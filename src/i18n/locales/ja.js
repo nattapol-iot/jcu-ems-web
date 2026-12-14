@@ -1240,6 +1240,10 @@ const ja = {
     },
   },
   hvac: {
+    addCompare: '比較する機器を追加',
+    compareLimit: '最大4台まで比較可能',
+    removeUnit: '削除',
+    singleUnit: '単独表示',
     history: '温度履歴',
     back: '監視画面に戻る',
     roomHistory: '室温',

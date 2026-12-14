@@ -1247,6 +1247,10 @@ const en = {
     },
   },
   hvac: {
+    addCompare: 'Add a unit to compare',
+    compareLimit: 'Compare up to 4 units',
+    removeUnit: 'Remove',
+    singleUnit: 'Single unit',
     history: 'Temperature history',
     back: 'Back to monitor',
     roomHistory: 'Room temperature',
