@@ -371,6 +371,16 @@ const th = {
     sub: '{n} จุด · กดแถวเพื่อเปิด Faceplate เดียวกับผังชั้น',
   },
   alarmCenter: {
+    trends: 'สถิติย้อนหลัง',
+    trendTotal: 'รวม {n} ครั้ง',
+    dailyCount: 'จำนวนครั้งต่อวัน',
+    frequent: 'Alarm ที่เกิดบ่อย',
+    occurrences: 'ครั้ง',
+    cumulative: 'สัดส่วนสะสม',
+    daysRange: 'วัน',
+    allDays: 'ทุกวัน',
+    trendsHint: 'ข้อมูลจำลอง · นับเฉพาะเวลาเริ่มเหตุ ตามเวลาไทย · กดแท่งเพื่อดูอันดับของวันนั้น',
+    noTrends: 'ไม่พบเหตุในช่วงที่เลือก',
     severitySummary: 'แจ้งเตือนแยกตามระดับ',
     eventSummary: 'เหตุการณ์แยกตามระดับ',
     tab: {

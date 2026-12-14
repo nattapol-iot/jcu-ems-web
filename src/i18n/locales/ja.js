@@ -371,6 +371,16 @@ const ja = {
     sub: '{n} 点 · 行をクリックするとフロアプランと同じ Faceplate を表示',
   },
   alarmCenter: {
+    trends: 'アラーム統計',
+    trendTotal: '合計 {n} 件',
+    dailyCount: '日別発生件数',
+    frequent: '発生頻度順',
+    occurrences: '件数',
+    cumulative: '累積比率',
+    daysRange: '日間',
+    allDays: '全日',
+    trendsHint: '模擬データ・発生時刻のみ集計（タイ時間）・棒を選択すると当日の順位を表示',
+    noTrends: '対象期間にアラームはありません',
     severitySummary: '重要度別アラーム',
     eventSummary: '重要度別イベント',
     tab: {

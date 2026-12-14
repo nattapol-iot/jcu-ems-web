@@ -371,6 +371,16 @@ const zh = {
     sub: '{n} 个点 · 点击行打开与平面图相同的 Faceplate',
   },
   alarmCenter: {
+    trends: '报警统计',
+    trendTotal: '共 {n} 次',
+    dailyCount: '每日发生次数',
+    frequent: '高频报警',
+    occurrences: '次数',
+    cumulative: '累计占比',
+    daysRange: '天',
+    allDays: '全部日期',
+    trendsHint: '模拟数据 · 仅按曼谷时间统计首次触发 · 点击柱形查看当日排名',
+    noTrends: '此期间无报警',
     severitySummary: '按严重程度统计报警',
     eventSummary: '按严重程度统计事件',
     tab: {

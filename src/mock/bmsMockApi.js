@@ -360,7 +360,7 @@ const De = class {
   seedHistory(e) {
     const t = s(e) - v
     const n = o['DAIKIN-VRV-MOCK']?.errorCodes['SIM-E01'] ?? ''
-    return [
+    const history = [
       {
         key: 'TH-203:rh:warning',
         deviceId: 'TH-203',
@@ -443,6 +443,22 @@ const De = class {
         rtnTs: e - 2 * _ - 25 * p,
       },
     ]
+    // Reuse resolved demo incidents, with more frequent humidity and HVAC alarms.
+    const pattern = [0, 1, 0, 2, 0, 1, 3, 0, 1, 2, 0]
+    for (let daysAgo = 2; daysAgo <= 29; daysAgo++) {
+      const count = [2, 4, 1, 3, 1, 5, 2, 6, 2][(daysAgo * 5) % 9]
+      for (let i = 0; i < count; i++) {
+        const source = history[pattern[(daysAgo + i * 3) % pattern.length]]
+        const startTs = s(e) - daysAgo * v + (6 + i * 2) * _ + ((daysAgo * 13 + i * 7) % 60) * p
+        history.push({
+          ...source,
+          startTs,
+          ackTs: startTs + (source.ackTs - source.startTs),
+          rtnTs: startTs + (source.rtnTs - source.startTs),
+        })
+      }
+    }
+    return history
   }
   offlineSince(e) {
     const t = this.scenario.offline?.[e]

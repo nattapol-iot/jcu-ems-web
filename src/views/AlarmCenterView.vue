@@ -14,6 +14,7 @@ var dt = {
 </script>
 
 <script setup>
+import AlarmTrends from './AlarmTrends.vue'
 import AlarmSummary from './AlarmSummary.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
@@ -292,7 +293,7 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
       @retry="store.refresh()"
     />
     <section class="card fill fill-auto">
-      <div class="tabs" role="tablist">
+      <div class="tabs flex-wrap" role="tablist">
         <button type="button" role="tab" :aria-selected="P === 'current'" @click="P = 'current'">
           {{ t('alarmCenter.tab.currentLabel') }} <span class="badge" :class="{ alarm: cn?.unacked }">{{ ln.length }}</span>
         </button>
@@ -301,6 +302,9 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
         </button>
         <button type="button" role="tab" :aria-selected="P === 'history'" @click="P = 'history'">
           {{ t('alarmCenter.tab.historyLabel') }} <span class="badge">{{ snapshot?.events.length ?? 0 }}</span>
+        </button>
+        <button type="button" role="tab" :aria-selected="P === 'trends'" @click="P = 'trends'">
+          {{ t('alarmCenter.trends') }}
         </button>
       </div>
       <div class="filters">
@@ -357,7 +361,7 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
             <option v-for="e in pe" :key="e.id" :value="e.id">{{ e.name }}</option>
           </select>
         </div>
-        <div class="right flex flex-wrap items-center gap-2">
+        <div v-if="P !== 'trends'" class="right flex flex-wrap items-center gap-2">
           <template v-if="P === 'history'"></template>
           <template v-else>
             <template v-if="G"></template>
@@ -369,6 +373,8 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
           <BaseExportMenu :disabled="P === 'history' ? !X.length : !Y.length" @export="Cn" />
         </div>
       </div>
+      <AlarmTrends v-if="P === 'trends'" :rows="Y" :at="snapshot?.at" :message="q" />
+      <template v-else>
       <AlarmSummary
         v-if="snapshot"
         v-model="I"
@@ -616,6 +622,7 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
       <div class="tbl-foot">
         {{ P === 'history' ? t('alarmCenter.footHistory', { n: X.length }) : t('alarmCenter.footCount', { n: Y.length }) }} · {{ t('bms.timezone') }} <span class="right">{{ t('alarmCenter.footHint') }}</span>
       </div>
+      </template>
     </section>
   </div>
 </template>

@@ -371,6 +371,16 @@ const en = {
     sub: '{n} pts · click a row to open the same Faceplate as the floor plan',
   },
   alarmCenter: {
+    trends: 'Alarm trends',
+    trendTotal: 'Total {n}',
+    dailyCount: 'Daily occurrences',
+    frequent: 'Most frequent alarms',
+    occurrences: 'Count',
+    cumulative: 'Cumulative %',
+    daysRange: 'days',
+    allDays: 'All days',
+    trendsHint: 'Simulated data · Starts only, Bangkok time · Select a bar to rank that day',
+    noTrends: 'No alarms in this period',
     severitySummary: 'Alarms by severity',
     eventSummary: 'Events by severity',
     tab: {
