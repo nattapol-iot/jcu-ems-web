@@ -4,9 +4,9 @@ import { useI18n } from '../composables/useI18n.js'
 import { alarmDays, rankAlarms } from '../lib/alarmTrends.js'
 import { N as plantDate } from '../lib/bms.js'
 
-const props = defineProps({ rows: Array, at: String, message: Function })
+const props = defineProps({ rows: Array, at: String, message: Function, initialRange: Number })
 const { t } = useI18n()
-const range = ref(7)
+const range = ref(props.initialRange ?? 7)
 const selected = ref(null)
 const days = computed(() => alarmDays(props.rows, Date.parse(props.at), range.value))
 const peak = computed(() => Math.max(1, ...days.value.map((d) => d.alarms.length)))

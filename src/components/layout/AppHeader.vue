@@ -18,7 +18,7 @@ defineProps({
     type: Boolean,
   },
 })
-const emit = defineEmits(['toggleNav'])
+const emit = defineEmits(['toggleNav', 'startDemo'])
 const n = emit
 const { t, locale } = useI18n()
 const guideOpen = ref(false)
@@ -165,6 +165,6 @@ function g(e) {
       <ThemeToggle />
     </div>
   </header>
-  <BmsScenarioPanel v-if="d.scenarioOpen" @close="d.scenarioOpen = false" />
+  <BmsScenarioPanel v-if="d.scenarioOpen" @start="emit('startDemo', $event)" @close="d.scenarioOpen = false" />
   <UserGuidePanel v-if="guideOpen" @close="guideOpen = false" />
 </template>

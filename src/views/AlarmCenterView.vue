@@ -75,12 +75,12 @@ const W = ref(false)
 watch(
   () => en.query,
   (e) => {
-    if (e.tab === 'trends' || e.sev != null || e.ack != null || e.q != null) {
+    if (e.tab === 'trends' || e.status === 'active' || e.sev != null || e.ack != null || e.q != null) {
       P.value = e.tab === 'trends' ? 'trends' : e.tab === 'all' ? 'all' : 'current'
       F.value = typeof e.q == 'string' ? e.q : ''
       I.value = typeof e.sev == 'string' ? e.sev : ''
       R.value = typeof e.ack == 'string' ? e.ack : ''
-      L.value = ''
+      L.value = e.status === 'active' ? 'active' : ''
       z.value = ''
       B.value = ''
     }
@@ -381,7 +381,7 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
           <BaseExportMenu :disabled="P === 'history' ? !X.length : !Y.length" @export="Cn" />
         </div>
       </div>
-      <AlarmTrends v-if="P === 'trends'" :rows="Y" :at="snapshot?.at" :message="q" />
+      <AlarmTrends v-if="P === 'trends'" :key="en.query.days" :initial-range="en.query.days === '30' ? 30 : 7" :rows="Y" :at="snapshot?.at" :message="q" />
       <template v-else>
       <AlarmSummary
         v-if="snapshot"

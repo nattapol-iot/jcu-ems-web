@@ -6,10 +6,21 @@ import { IconFlask, IconX } from '../icons.js'
 import { useI18n } from '../../composables/useI18n.js'
 import { useToast } from '../../composables/useToast.js'
 import { _ as en } from '../../lib/bms.js'
-import { JM, qM } from '../../lib/demoMode.js'
+import { useScenario } from '../../composables/useScenario.js'
+import { useSessionStore } from '../../stores/session.js'
 import { ms, demos } from '../../lib/bmsScenarios.js'
 import { bmsApi, useBmsStore, useBmsText, useBmsUiStore } from '../../stores/bms.js'
-const emit = defineEmits(['close'])
+const emit = defineEmits(['close', 'start'])
+const { apply } = useScenario()
+const session = useSessionStore()
+const allowed = computed(() =>
+  ['bms-overview', 'floor-plan', 'alarm-center'].every((code) => session.can(code)),
+)
+const loop = ref(false)
+function start() {
+  emit('close')
+  emit('start', loop.value)
+}
 const n = emit
 const { t } = useI18n()
 const { tk: i } = useBmsText()
@@ -42,12 +53,7 @@ async function f(e) {
 async function p(e) {
   u.value = true
   try {
-    await bmsApi.applyScenario(e.id)
-    qM.value = true
-    JM()
-    await c.refresh()
-    if (c.snapshot?.scenarioId !== e.id) await c.refresh()
-    l.clearAllDrafts()
+    await apply(e.id)
     a.success(`Scenario: ${i(`bms.scenario.${e.id}.label`)}`)
     n('close')
     const t_ = e.go ?? {}
@@ -105,6 +111,13 @@ onBeforeUnmount(() => {
         </button>
       </div>
       <div class="scenario-tools">
+        <div class="tools-line tour-start">
+          <button class="btn btn-primary start-demo" type="button" :disabled="u || !allowed" @click="start">
+            <span aria-hidden="true">▶</span> Auto Demo
+          </button>
+          <label><input type="checkbox" v-model="loop" /> {{ t('scenario.loop') }}</label>
+        </div>
+        <div class="small muted">{{ t(allowed ? 'scenario.duration' : 'scenario.access') }}</div>
         <div class="tools-line">
           <div class="seg sm">
             <button type="button" :aria-pressed="!newOnly" @click="newOnly = false">
@@ -170,6 +183,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.tour-start label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.start-demo {
+  flex: 1;
+  justify-content: center;
+}
+
 .sc-panel {
   z-index: 101;
 }

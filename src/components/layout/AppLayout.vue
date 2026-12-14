@@ -25,6 +25,7 @@ function YM() {
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
+import AutoDemo from '../bms/AutoDemo.vue'
 import BmsAlerts from '../bms/BmsAlerts.vue'
 import BmsBanner from '../bms/BmsBanner.vue'
 import BmsDialogs from '../bms/BmsDialogs.vue'
@@ -117,6 +118,7 @@ watch(
   () => t.fullPath,
   () => (v.value = false),
 )
+const tour = ref(null)
 const S = useBmsUiStore()
 function w(e) {
   if (n.onKey(e)) {
@@ -144,7 +146,8 @@ onBeforeUnmount(() => window.removeEventListener('keydown', w))
     <AppSidebar />
     <div class="nav-scrim" @click="v = false"></div>
     <div class="shell">
-      <AppHeader :title="u" :nav-open="v || !_" :bms="p" @toggle-nav="x" />
+      <AutoDemo v-if="tour" :loop="tour.loop" @finish="tour = null" />
+      <AppHeader v-else @start-demo="tour = { loop: $event }" :title="u" :nav-open="v || !_" :bms="p" @toggle-nav="x" />
       <BmsBanner v-if="p" />
       <main id="main" class="main" :class="{ enter: T, fit: A }" tabindex="-1">
         <div v-if="k" class="page-head">
@@ -175,6 +178,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', w))
     </div>
     <BmsGroupDialog />
     <BmsDialogs />
-    <BmsAlerts />
+    <BmsAlerts v-if="!tour" />
   </template>
 </template>
