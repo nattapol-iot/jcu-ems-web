@@ -1,0 +1,108 @@
+<script setup>
+import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { errorMessage } from '../../api/error.js'
+import { IconFlask, IconX } from '../icons.js'
+import { useI18n } from '../../composables/useI18n.js'
+import { useToast } from '../../composables/useToast.js'
+import { _ as en } from '../../lib/bms.js'
+import { ms } from '../../lib/bmsScenarios.js'
+import { bmsApi, useBmsStore, useBmsText, useBmsUiStore } from '../../stores/bms.js'
+const emit = defineEmits(['close'])
+const n = emit
+const { t } = useI18n()
+const { tk: i } = useBmsText()
+const a = useToast()
+const s = useRouter()
+const c = useBmsStore()
+const l = useBmsUiStore()
+const u = ref(false)
+const d = ['success', 'timeout', 'failed', 'partial']
+async function f(e) {
+  await bmsApi.setBehavior(e)
+  await c.refresh()
+  a.info(
+    t('scenario.behaviorSet', {
+      v: t(`scenario.beh.${e}`),
+    }),
+  )
+}
+async function p(e) {
+  u.value = true
+  try {
+    await bmsApi.applyScenario(e.id)
+    await c.refresh()
+    l.clearAllDrafts()
+    a.success(`Scenario: ${i(`bms.scenario.${e.id}.label`)}`)
+    n('close')
+    const t_ = e.go ?? {}
+    if (t_.floor) {
+      if (l.floor.id !== t_.floor) l.floor.vb = null
+      l.floor.id = t_.floor
+      l.floor.area = null
+    }
+    if (t_.path) await s.push(t_.path)
+    if (t_.device) l.openFp(t_.device)
+    if (t_.group) l.openGroup(en.filter((e) => e.type === 'ac' && e.floorId === t_.group).map((e) => e.id))
+  } catch (e) {
+    a.error(errorMessage(e))
+  } finally {
+    u.value = false
+  }
+}
+function m(e) {
+  if (e.key === 'Escape') n('close')
+}
+onMounted(() => window.addEventListener('keydown', m))
+onBeforeUnmount(() => window.removeEventListener('keydown', m))
+</script>
+
+<template>
+  <Teleport to="body">
+    <div class="scrim" @click="n('close')"></div>
+    <aside class="sc-panel" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+      <div class="drawer-h">
+        <div class="dicon">
+          <IconFlask class="ic" aria-hidden="true" />
+        </div>
+        <div class="min-w-0 flex-1">
+          <h2 id="sc-title">{{ t('scenario.title') }}</h2>
+          <div class="loc">{{ t('scenario.hint') }}</div>
+        </div>
+        <button type="button" class="icon-btn" :aria-label="t('common.close')" @click="n('close')">
+          <IconX class="ic" aria-hidden="true" />
+        </button>
+      </div>
+      <div class="drawer-b">
+        <div class="sc-list">
+          <button
+            v-for="(e, t_3) in ms"
+            :key="e.id"
+            type="button"
+            class="sc-item"
+            :aria-pressed="c.snapshot?.scenarioId === e.id"
+            :disabled="u"
+            @click="p(e)"
+          >
+            <span class="n">{{ String(t_3 + 1).padStart(2, '0') }}</span>
+            <b>{{ i(`bms.scenario.${e.id}.label`) }}</b>
+            <span>{{ i(`bms.scenario.${e.id}.desc`) }}</span>
+          </button>
+        </div>
+        <div class="fp-sec">
+          <h3>{{ t('scenario.separate') }}</h3>
+          <div class="b stack">
+            <div class="field">
+              <span class="lbl">{{ t('scenario.behavior') }}</span>
+              <div class="seg sm">
+                <button v-for="e in d" :key="e" type="button" :aria-pressed="c.snapshot?.behavior === e" @click="f(e)">{{ t(`scenario.beh.${e}`) }}</button>
+              </div>
+            </div>
+            <div class="small muted">{{ t('scenario.roleNote') }}</div>
+            <div class="small muted">{{ t('scenario.note') }}</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </Teleport>
+</template>

@@ -1,0 +1,35 @@
+{
+  "name": "jcu-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PEGASUS — JCU Utility Monitoring (EMS / HVAC) web UI. Frontend only, runs on built-in mock data.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write \"src/**/*.{js,css}\""
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource/sarabun": "^5.3.1",
+    "apexcharts": "^8.10.1",
+    "axios": "^1.20.0",
+    "pinia": "^3.0.4",
+    "three": "0.128.0",
+    "vue": "^3.5.43",
+    "vue-router": "^4.6.5",
+    "vue3-apexcharts": "^1.11.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-vue": "^6.1.1",
+    "prettier": "^3.10.2",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.2"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

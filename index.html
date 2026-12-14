@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>Pegasus</title>
+  <style id="brand-color">:root{--color-brand-600:#0070C0;--color-brand-50:color-mix(in oklab,#0070C0,white 92%);--color-brand-100:color-mix(in oklab,#0070C0,white 84%);--color-brand-400:color-mix(in oklab,#0070C0,white 35%);--color-brand-500:color-mix(in oklab,#0070C0,white 15%);--color-brand-700:color-mix(in oklab,#0070C0,black 15%);--color-brand-800:color-mix(in oklab,#0070C0,black 30%);--color-brand-950:color-mix(in oklab,#0070C0,black 60%)}</style></head>
+  <body>
+    <!-- เค้าโครงก่อน JavaScript โหลด (Vue แทนที่ทั้งหมดตอน mount → components/layout/AppBootSkeleton.vue) -->
+    <style>@keyframes boot-sh{0%{background-position:100% 0}to{background-position:-100% 0}}.bt{background:#f6f7f9;grid-template-columns:220px 1fr;font-family:sans-serif;display:grid;position:fixed;inset:0}.bt i{background:linear-gradient(90deg,#e6eaf0 35%,#f4f6f9 50%,#e6eaf0 65%) 0 0/200% 100%;border-radius:6px;animation:1.5s ease-in-out infinite boot-sh;display:block}.bt-s{background:#fff;border-right:1px solid #e5e7eb}.bt-b{background:#0070c0;height:56px}.bt-n{gap:16px;padding:18px 16px;display:grid}.bt-n i{height:12px}.bt-t{background:#fff;border-bottom:1px solid #e5e7eb;height:56px}.bt-m{align-content:start;gap:12px;padding:16px;display:grid}.bt-r{grid-template-columns:repeat(4,1fr);gap:8px;display:grid}@media (prefers-color-scheme:dark){.bt{background:#111}.bt-s,.bt-t{background:#121212;border-color:#262626}.bt i{background-image:linear-gradient(90deg,#22262d 35%,#30353e 50%,#22262d 65%)}}@media (width<=767px){.bt{grid-template-columns:1fr}.bt-s{display:none}.bt-r{grid-template-columns:repeat(2,1fr)}}@media (prefers-reduced-motion:reduce){.bt i,.bl i{animation:none}}.bl{background:#fff;grid-template-columns:1fr 1fr;display:grid;position:fixed;inset:0}.bl-b{background:#005a9a;flex-direction:column;justify-content:center;gap:14px;padding:48px;display:flex}.bl-b u{background:#ffffff29;border-radius:8px;height:34px;display:block}.bl-f{place-items:center;padding:24px;display:grid}.bl-c{gap:10px;width:min(384px,100%);display:grid}.bl i{background:linear-gradient(90deg,#e6eaf0 35%,#f4f6f9 50%,#e6eaf0 65%) 0 0/200% 100%;border-radius:6px;animation:1.5s ease-in-out infinite boot-sh;display:block}@media (prefers-color-scheme:dark){.bl{background:#111}.bl i{background-image:linear-gradient(90deg,#22262d 35%,#30353e 50%,#22262d 65%)}}@media (width<=1023px){.bl{grid-template-columns:1fr}.bl-b{display:none}}</style>
+    <div id="app">
+      <div class="bt" aria-busy="true">
+        <div class="bt-s"><div class="bt-b"></div><div class="bt-n"><i style="width:70%"></i><i style="width:55%"></i><i style="width:62%"></i><i style="width:48%"></i><i style="width:66%"></i><i style="width:58%"></i><i style="width:52%"></i></div></div>
+        <div><div class="bt-t"></div><div class="bt-m"><i style="height:22px;width:220px"></i><div class="bt-r"><i style="height:104px"></i><i style="height:104px"></i><i style="height:104px"></i><i style="height:104px"></i></div><i style="height:340px"></i></div></div>
+      </div>
+    </div>
+    <script>
+      // หน้า login (path ลงท้าย /login ไม่ว่าเปิดใต้ path ย่อยไหน เช่น /jcu-utility/login) ใช้เค้าโครงหน้า login แทนโครงแอป
+      if (/\/login\/?$/.test(location.pathname)) {
+        document.getElementById('app').innerHTML =
+          '<div class="bl" aria-busy="true"><div class="bl-b"><u style="width:62%"></u><u style="width:44%"></u></div>' +
+          '<div class="bl-f"><div class="bl-c"><i style="height:26px;width:45%"></i><i style="height:12px;width:30%;margin-top:10px"></i><i style="height:42px"></i>' +
+          '<i style="height:12px;width:30%;margin-top:4px"></i><i style="height:42px"></i><i style="height:44px;margin-top:10px"></i></div></div></div>'
+      }
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

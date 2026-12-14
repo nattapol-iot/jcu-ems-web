@@ -1,0 +1,60 @@
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+  }
+  html,
+  body {
+    height: 100%;
+  }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: var(--fw-regular) var(--fs-md)/var(--lh) var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+  }
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+  }
+  button {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  a {
+    color: var(--accent);
+  }
+  body {
+    letter-spacing: 0.01em;
+    background: var(--bg);
+  }
+  ::selection {
+    background: var(--selection-bg);
+    color: var(--selection-fg);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #73737359 transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #73737359;
+    border-radius: 6px;
+  }
+  html.is-hidden *,
+  html.is-hidden :before,
+  html.is-hidden :after {
+    animation-play-state: paused !important;
+  }
+}

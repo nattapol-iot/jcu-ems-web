@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import './fonts.css';
+@import './base.css';
+@import './components.css';
+@import './global.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    'Noto Sans Variable', 'Noto Sans', 'Sarabun', 'Noto Sans JP', 'Noto Sans SC', 'Leelawadee UI', Tahoma,
+    ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', 'Cascadia Mono', Consolas, ui-monospace, monospace;
+  --color-brand-50: #ebf6ff;
+  --color-brand-100: #dbe8f6;
+  --color-brand-400: #6da3d9;
+  --color-brand-500: #3d86cb;
+  --color-brand-600: #0071c2;
+  --color-brand-700: #00599a;
+}
