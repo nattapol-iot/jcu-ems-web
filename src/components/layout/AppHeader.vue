@@ -1,10 +1,11 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import BmsScenarioPanel from '../bms/BmsScenarioPanel.vue'
-import { IconAlarm, IconBell, IconFire, IconFlask, IconNetwork, IconPanel, IconWarn } from '../icons.js'
+import { IconAlarm, IconBell, IconFire, IconFlask, IconInfo, IconNetwork, IconPanel, IconWarn } from '../icons.js'
 import LanguageMenu from './LanguageMenu.vue'
 import ThemeToggle from './ThemeToggle.vue'
+import UserGuidePanel from './UserGuidePanel.vue'
 import { useI18n } from '../../composables/useI18n.js'
 import { G as zt, K as Rt, ae as $t, e as Vt, x as qt } from '../../lib/bms.js'
 import { useBmsStore, useBmsUiStore } from '../../stores/bms.js'
@@ -19,7 +20,11 @@ defineProps({
 })
 const emit = defineEmits(['toggleNav'])
 const n = emit
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const guideOpen = ref(false)
+const guideLabel = computed(
+  () => ({ th: 'คู่มือการใช้งาน', en: 'User guide', ja: 'ユーザーガイド' })[locale.value] || 'User guide',
+)
 const i = useRouter()
 const a = useBmsStore()
 const s = computed(() => a.snapshot?.gateway ?? null)
@@ -143,9 +148,22 @@ function g(e) {
           <span class="tb-hide-sm">Scenario</span>
         </button>
       </template>
+      <button
+        type="button"
+        class="btn btn-sm"
+        :title="guideLabel"
+        :aria-label="guideLabel"
+        aria-haspopup="dialog"
+        :aria-expanded="guideOpen"
+        @click="guideOpen = !guideOpen"
+      >
+        <IconInfo class="ic" aria-hidden="true" />
+        <span class="tb-hide-md">{{ guideLabel }}</span>
+      </button>
       <LanguageMenu />
       <ThemeToggle />
     </div>
   </header>
   <BmsScenarioPanel v-if="d.scenarioOpen" @close="d.scenarioOpen = false" />
+  <UserGuidePanel v-if="guideOpen" @close="guideOpen = false" />
 </template>
