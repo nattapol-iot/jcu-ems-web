@@ -19,6 +19,8 @@ var at = {
 
 <script setup>
 import { computed, ref } from 'vue'
+import { forecast, completedMonthCost } from '../lib/budget.js'
+import { N as plantDate, F as monthStart } from '../lib/bms.js'
 import BmsRing from '../components/bms/BmsRing.vue'
 import BmsSkeleton from '../components/bms/BmsSkeleton.vue'
 import BmsVqTag from '../components/bms/BmsVqTag.vue'
@@ -199,7 +201,8 @@ const ir = computed(() =>
 const J = computed(() => B(k))
 const ar = computed(() => L.meterSummary(k))
 const Y = computed(() => ar.value?.today ?? null)
-const or = computed(() => (L.ready() ? (L.hourly('DPM-01', xe(Date.now())) ?? []) : []))
+const snapshotTime = computed(() => Date.parse(R.value?.at))
+const or = computed(() => (L.ready() ? (L.hourly(k, xe(snapshotTime.value)) ?? []) : []))
 const sr = computed(() =>
   or.value.filter((e) => e.value != null && e.kind !== 'partial' && e.kind !== 'future'),
 )
@@ -209,8 +212,23 @@ const X = computed(() =>
 const cr = computed(() => (X.value ? `${O(X.value.t)}–${O(X.value.t + Ee)}` : ''))
 const lr = computed(() => {
   const e = R.value?.energy.tou
-  return !e || !Y.value ? null : (L.touCost('DPM-01', xe(Date.now()), Date.now(), e)?.baht ?? null)
+  return !e || !Y.value ? null : (L.touCost(k, xe(snapshotTime.value), snapshotTime.value, e)?.baht ?? null)
 })
+const monthProjection = computed(() => {
+  const now = snapshotTime.value
+  if (!L.ready() || !Number.isFinite(now) || !R.value?.energy?.tou) return null
+  const { y, m, d } = plantDate(now)
+  const cost = completedMonthCost(L, k, monthStart(now), xe(now), R.value.energy.tou)
+  return forecast(cost, y, m, d)?.projected ?? null
+})
+const peakText = computed(() => X.value
+  ? `${t('overview.peak')} ${T(X.value.value, 0)} kWh · ${cr.value}`
+  : t('overview.noFullHour'))
+const costHint = computed(() => [
+  monthProjection.value == null ? null : t('overview.projectionHint'),
+  peakText.value,
+  t('overview.peakHint'),
+].filter(Boolean).join('\n'))
 const ur = computed(() => ke(J.value, z.value))
 const Z = computed(() => ur.value.kind === 'current')
 const dr = (e) => Pe(B(e), z.value, j)
@@ -603,7 +621,7 @@ const Dr = computed(() => {
       <button
         type="button"
         class="ovt b-ok"
-        :title="t('overview.peakHint')"
+        :title="costHint"
         @click="I.gotoPath('/analytics/energy-summary')"
       >
         <span class="ovt-x">
@@ -618,7 +636,12 @@ const Dr = computed(() => {
             <small>฿</small>
           </span>
           <span class="ovt-s">
-            <IconTrend class="ic ic-sm" aria-hidden="true" />{{ t('overview.peak') }} <b class="mono">{{ X ? T(X, 0) : '—' }}</b> kWh <span class="mono">{{ cr || t('overview.noFullHour') }}</span>
+            <IconTrend class="ic ic-sm" aria-hidden="true" />
+            <template v-if="monthProjection != null">
+              {{ t('overview.monthProjection') }}
+              <b class="mono" :class="{ 'is-stale-t': !Z }">≈฿{{ T(monthProjection, 0) }}</b>
+            </template>
+            <template v-else>{{ peakText }}</template>
           </span>
         </span>
       </button>

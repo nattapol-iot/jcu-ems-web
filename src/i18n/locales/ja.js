@@ -1036,6 +1036,8 @@ const ja = {
     peakHint: '本日の最大使用時間帯（完了した時間のみ）— その1時間のkWhで、kWデマンドではありません',
     peakToday: '本日の最大時間帯',
     noFullHour: '完了した時間帯がまだありません',
+    monthProjection: '月末予測',
+    projectionHint: '昨日までの日平均 × 月の日数。TOUとFtのみ。',
     costToday: '本日の電気料金',
     lastValue: '最終既知値',
     statusBySystem: 'システム別ステータス',

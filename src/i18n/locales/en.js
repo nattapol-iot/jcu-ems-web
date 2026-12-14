@@ -1042,6 +1042,8 @@ const en = {
     peakHint: "Today's highest-energy hour (complete hours only) — kWh in that hour, not a kW demand value",
     peakToday: 'Peak hour today',
     noFullHour: 'No complete hour yet',
+    monthProjection: 'Month-end',
+    projectionHint: 'Daily average through yesterday × days in month. TOU and Ft only.',
     costToday: 'Cost today',
     lastValue: 'last known',
     statusBySystem: 'Status by system',

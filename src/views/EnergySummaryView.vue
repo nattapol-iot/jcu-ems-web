@@ -47,6 +47,8 @@ import { uu as _e } from '../lib/bmsStatus.js'
 import { Ml as be, Ol as E } from '../lib/energy.js'
 import { useBms, useBmsUiStore } from '../stores/bms.js'
 import { useBmsDataStore } from '../stores/bmsData.js'
+import { completedMonthCost } from '../lib/budget.js'
+import EnergyBudget from './energySummary/EnergyBudget.vue'
 import BmsDonut from './energySummary/BmsDonut.vue'
 const { t, locale } = useI18n()
 const { snapshot, model, tr } = useBms()
@@ -165,6 +167,10 @@ const W = computed(() =>
   L.value ? I.touCost(T, R.value ? z.value.d0 : z.value.m0, z.value.now, L.value.tou) : null,
 )
 const G = computed(() => (L.value ? I.touCost(T, z.value.m0, z.value.now, L.value.tou) : null))
+const completedCost = computed(() => {
+  const { m0, d0 } = z.value
+  return completedMonthCost(I, T, m0, d0, L.value.tou)
+})
 const K = computed(() => (G.value?.kwh ? G.value.baht / G.value.kwh : null))
 const q = (e) => (K.value == null ? '—' : b(e * K.value, 0))
 const J = computed(() =>
@@ -355,6 +361,7 @@ function qt() {
         </div>
         <button type="button" class="btn btn-primary" @click="F.gotoPath('/analytics/energy-analysis')">
           <IconTrend class="ic ic-sm" aria-hidden="true" />{{ t('ed.toAnalysis') }}</button>
+        <EnergyBudget :cost="completedCost" :date="x(z.now)" :estimated="B.main.est" />
         <button type="button" class="btn" @click="qt">
           <IconDownload class="ic ic-sm" aria-hidden="true" />Export CSV</button>
         <button type="button" class="btn" @click="F.gotoPath('/analytics/consumption-group')">

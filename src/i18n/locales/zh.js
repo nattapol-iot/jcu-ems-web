@@ -1026,6 +1026,8 @@ const zh = {
     peakHint: '今日用电最高的小时（仅计已完成小时）— 为每小时 kWh，并非需量 kW',
     peakToday: '今日最高小时',
     noFullHour: '尚无完整小时',
+    monthProjection: '月底预测',
+    projectionHint: '截至昨天的日均电费 × 当月天数。仅含 TOU 和 Ft。',
     costToday: '今日电费',
     lastValue: '最后值',
     statusBySystem: '按系统状态',
