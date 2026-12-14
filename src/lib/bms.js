@@ -596,8 +596,10 @@ v({
   id: 'SOL-01',
   type: 'util',
   kind: 'solar',
-  name: 'Solar PV — Sungrow Inverter',
-  model: 'SUNGROW (model TBC)',
+  name: 'Solar PV — Sungrow SG125CX-P2 ×6',
+  // 6 × Sungrow SG125CX-P2 (125 kW each) on RS-485 to the Sungrow COM100E Smart Communication Box
+  // (communication panel, inverter station); PEGASUS reads the COM100E over Ethernet. kWp of the array: TBC (Q26)
+  model: 'Sungrow SG125CX-P2 ×6 (via COM100E)',
   floorId: 'F2',
   areaId: '2F-ROOF',
   posM: [80, 35],
