@@ -371,6 +371,8 @@ const th = {
     sub: '{n} จุด · กดแถวเพื่อเปิด Faceplate เดียวกับผังชั้น',
   },
   alarmCenter: {
+    severitySummary: 'แจ้งเตือนแยกตามระดับ',
+    eventSummary: 'เหตุการณ์แยกตามระดับ',
     tab: {
       current: 'ต้องดำเนินการ ({n})',
       all: 'Alarm ทั้งหมด ({n})',

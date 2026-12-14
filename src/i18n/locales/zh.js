@@ -371,6 +371,8 @@ const zh = {
     sub: '{n} 个点 · 点击行打开与平面图相同的 Faceplate',
   },
   alarmCenter: {
+    severitySummary: '按严重程度统计报警',
+    eventSummary: '按严重程度统计事件',
     tab: {
       current: '待处理 ({n})',
       all: '全部报警 ({n})',

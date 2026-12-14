@@ -371,6 +371,8 @@ const ja = {
     sub: '{n} 点 · 行をクリックするとフロアプランと同じ Faceplate を表示',
   },
   alarmCenter: {
+    severitySummary: '重要度別アラーム',
+    eventSummary: '重要度別イベント',
     tab: {
       current: '要対応 ({n})',
       all: '全アラーム ({n})',

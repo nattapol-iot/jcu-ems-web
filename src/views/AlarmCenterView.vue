@@ -14,6 +14,7 @@ var dt = {
 </script>
 
 <script setup>
+import AlarmSummary from './AlarmSummary.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import BaseAlert from '../components/base/BaseAlert.vue'
@@ -368,6 +369,13 @@ const $ = computed(() => (P.value === 'history' ? On : Dn))
           <BaseExportMenu :disabled="P === 'history' ? !X.length : !Y.length" @export="Cn" />
         </div>
       </div>
+      <AlarmSummary
+        v-if="snapshot"
+        v-model="I"
+        :rows="P === 'history' ? X : Y"
+        :history="P === 'history'"
+        :levels="un"
+      />
       <div v-if="wn" class="note warn mx-4 mt-3">
         <IconInfo class="ic" aria-hidden="true" />
         <div>{{ t('alarmCenter.fireNote') }}</div>

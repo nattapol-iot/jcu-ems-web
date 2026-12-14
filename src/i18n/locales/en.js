@@ -371,6 +371,8 @@ const en = {
     sub: '{n} pts · click a row to open the same Faceplate as the floor plan',
   },
   alarmCenter: {
+    severitySummary: 'Alarms by severity',
+    eventSummary: 'Events by severity',
     tab: {
       current: 'Needs action ({n})',
       all: 'All alarms ({n})',
