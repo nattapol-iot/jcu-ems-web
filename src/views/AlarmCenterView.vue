@@ -75,8 +75,8 @@ const W = ref(false)
 watch(
   () => en.query,
   (e) => {
-    if (e.sev != null || e.ack != null || e.q != null) {
-      P.value = e.tab === 'all' ? 'all' : 'current'
+    if (e.tab === 'trends' || e.sev != null || e.ack != null || e.q != null) {
+      P.value = e.tab === 'trends' ? 'trends' : e.tab === 'all' ? 'all' : 'current'
       F.value = typeof e.q == 'string' ? e.q : ''
       I.value = typeof e.sev == 'string' ? e.sev : ''
       R.value = typeof e.ack == 'string' ? e.ack : ''
@@ -162,6 +162,14 @@ function Z(e) {
           order: e === 'deviceId' ? 'asc' : 'desc',
         }
 }
+watch(() => snapshot.value?.scenarioAt, (at, prior) => {
+  if (!prior || !at) return
+  const id = snapshot.value.scenarioId
+  if (['triage', 'coolingWater', 'repeatAlarm'].includes(id)) {
+    mn()
+    P.value = id === 'repeatAlarm' ? 'trends' : 'current'
+  }
+})
 const pn = computed(() => !!(F.value || I.value || L.value || R.value || z.value || B.value))
 function mn() {
   F.value = ''

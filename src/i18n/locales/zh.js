@@ -260,6 +260,42 @@ const zh = {
       notSent: '未发送: {reason}',
     },
     scenario: {
+      qaHumidity: {
+        label: '质检室与样品室湿度过高',
+        desc: '在二楼对比 TH-203 和 TH-204 的湿度。',
+      },
+      qaCooling: {
+        label: '质检室空调故障',
+        desc: '检查二楼 AC-206 故障与 TH-203 高温。',
+      },
+      lineFault: {
+        label: '两台灌装机同时报警',
+        desc: '在一楼生产区查找 FM-2 和 FM-6。',
+      },
+      coolingWater: {
+        label: '冷却水与冷水机',
+        desc: '在报警中心检查 AL-PCW 信号与 CHL-01 故障。',
+      },
+      meterQuality: {
+        label: '电表离线与数据停更',
+        desc: '搜索 DPM，对比 DPM-02 离线和 DPM-03 数据停更。',
+      },
+      officeAc: {
+        label: '二楼办公室空调',
+        desc: '对比 AC-201 故障与 AC-203 离线。',
+      },
+      cmdfailed: {
+        label: '空调指令失败',
+        desc: '使用有控制权限的账号向 AC-201 发送指令，查看模拟失败结果。',
+      },
+      triage: {
+        label: '多个报警的优先级',
+        desc: '对比 AL-N2、AL-WWT、FM-3 和 TH-203，筛选 Critical。',
+      },
+      repeatAlarm: {
+        label: '重复报警分析',
+        desc: '选择30天，在帕累托图中对比 TH-203 和 AC-206。',
+      },
       normal: {
         label: '系统正常',
         desc: '所有设备在线，无报警',
@@ -538,6 +574,11 @@ const zh = {
     viewNetwork: '查看通信图',
   },
   scenario: {
+    allCases: '全部',
+    newCases: '新增场景',
+    restore: '恢复正常',
+    noCases: '没有匹配的场景',
+    switchHint: '切换模拟数据并清除未发送的指令。保留报警历史。',
     title: '测试场景',
     hint: '模拟事件 — 所有页面基于同一数据变化',
     note: '每次一个事件 · 数据在内存中，退出登录可重置',

@@ -214,4 +214,53 @@ const ms = [
     },
   },
 ]
-export { ms, ps }
+const demos = [
+  {
+    id: 'qaHumidity',
+    sc: { rh: { 'TH-203': 74, 'TH-204': 71 } },
+    go: { path: '/monitoring/floor-plan', floor: 'F2' },
+  },
+  {
+    id: 'qaCooling',
+    sc: { temp: { 'TH-203': 33 }, acFault: { 'AC-206': 'SIM-E01' } },
+    go: { path: '/monitoring/floor-plan', floor: 'F2' },
+  },
+  {
+    id: 'lineFault',
+    sc: { mach: { 'FM-2': 'alarm', 'FM-6': 'alarm' } },
+    go: { path: '/monitoring/floor-plan', floor: 'F1' },
+  },
+  {
+    id: 'coolingWater',
+    sc: { alarm: { 'AL-PCW': true }, util: { 'CHL-01': { state: 'fault', code: 'SIM-C01', kw: 0 } } },
+    go: { path: '/monitoring/alarm-center' },
+  },
+  {
+    id: 'meterQuality',
+    sc: { offline: { 'DPM-02': 18 }, staleData: { 'DPM-03': 6 } },
+    go: { path: '/monitoring/equipment' },
+  },
+  {
+    id: 'officeAc',
+    sc: { offline: { 'AC-203': 12 }, acFault: { 'AC-201': 'SIM-E01' } },
+    go: { path: '/monitoring/floor-plan', floor: 'F2' },
+  },
+  {
+    id: 'cmdfailed',
+    sc: {},
+    behavior: 'failed',
+    go: { path: '/monitoring/floor-plan', floor: 'F2', device: 'AC-201' },
+  },
+  {
+    id: 'triage',
+    sc: { alarm: { 'AL-N2': true, 'AL-WWT': true }, rh: { 'TH-203': 63 }, mach: { 'FM-3': 'alarm' } },
+    go: { path: '/monitoring/alarm-center' },
+  },
+  {
+    id: 'repeatAlarm',
+    sc: { rh: { 'TH-203': 74 }, acFault: { 'AC-206': 'SIM-E01' } },
+    go: { path: '/monitoring/alarm-center?tab=trends' },
+  },
+]
+ms.push(...demos)
+export { ms, ps, demos }

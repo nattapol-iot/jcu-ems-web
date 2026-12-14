@@ -137,12 +137,13 @@ function g(e) {
           <span v-if="c.unacked" class="bell-n">{{ c.unacked > 99 ? '99+' : c.unacked }}</span>
         </button>
         <button
-          v-if="true"
           type="button"
-          class="btn btn-sm"
-          data-demo-only=""
+          class="btn btn-sm scenario-trigger"
+          :aria-label="t('scenario.title')"
+          :title="t('scenario.title')"
+          :aria-expanded="d.scenarioOpen"
           aria-haspopup="dialog"
-          @click="d.scenarioOpen = true"
+          @click="guideOpen = false; d.scenarioOpen = true"
         >
           <IconFlask class="ic" aria-hidden="true" />
           <span class="tb-hide-sm">Scenario</span>

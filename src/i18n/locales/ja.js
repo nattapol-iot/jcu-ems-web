@@ -260,6 +260,42 @@ const ja = {
       notSent: '未送信: {reason}',
     },
     scenario: {
+      qaHumidity: {
+        label: '品質管理室と試料保管室の高湿度',
+        desc: '2階で TH-203 と TH-204 の湿度を比較します。',
+      },
+      qaCooling: {
+        label: '品質管理室の空調異常',
+        desc: '2階の AC-206 の異常と TH-203 の温度上昇を確認します。',
+      },
+      lineFault: {
+        label: '充填機の同時アラーム',
+        desc: '1階の生産エリアで FM-2 と FM-6 を確認します。',
+      },
+      coolingWater: {
+        label: '冷却水とチラー',
+        desc: 'アラーム一覧で AL-PCW の信号と CHL-01 の異常を確認します。',
+      },
+      meterQuality: {
+        label: '電力計の通信断と更新停止',
+        desc: '機器一覧で DPM を検索し、DPM-02 の通信断と DPM-03 の更新停止を比べます。',
+      },
+      officeAc: {
+        label: '2階事務室の空調',
+        desc: 'AC-201 の故障と AC-203 の通信断を比較します。',
+      },
+      cmdfailed: {
+        label: '空調操作の失敗',
+        desc: '操作権限のあるアカウントで AC-201 に指令を送り、失敗時の表示を確認します。',
+      },
+      triage: {
+        label: '同時発生時の優先順位',
+        desc: 'AL-N2、AL-WWT、FM-3、TH-203 を比較し、Critical で絞り込みます。',
+      },
+      repeatAlarm: {
+        label: '繰り返し発生するアラーム',
+        desc: 'パレート図で30日間を選択し、TH-203 と AC-206 を比較します。',
+      },
       normal: {
         label: 'システム正常',
         desc: '全機器オンライン、アラームなし',
@@ -540,6 +576,11 @@ const ja = {
     viewNetwork: '通信図を見る',
   },
   scenario: {
+    allCases: 'すべて',
+    newCases: '新規ケース',
+    restore: '通常に戻す',
+    noCases: '該当なし',
+    switchHint: '模擬データを切り替え、未送信の指令を消去します。アラーム履歴は残ります。',
     title: 'テストシナリオ',
     hint: 'イベントを模擬 — 全ページが同じデータで変化',
     note: '一度に1つのイベント · データはメモリ上、ログアウトで初期化',

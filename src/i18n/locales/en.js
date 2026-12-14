@@ -260,6 +260,42 @@ const en = {
       notSent: 'Not sent: {reason}',
     },
     scenario: {
+      qaHumidity: {
+        label: 'QA and sample room humidity',
+        desc: 'Compare high humidity at TH-203 and TH-204 on 2F.',
+      },
+      qaCooling: {
+        label: 'QA cooling fault',
+        desc: 'Inspect AC-206 and the high temperature at TH-203 on 2F.',
+      },
+      lineFault: {
+        label: 'Two filling machine alarms',
+        desc: 'Locate FM-2 and FM-6 on the 1F production floor.',
+      },
+      coolingWater: {
+        label: 'Cooling water and chiller',
+        desc: 'Review the AL-PCW contact and CHL-01 fault in Alarm Center.',
+      },
+      meterQuality: {
+        label: 'Offline vs stale meters',
+        desc: 'Search Devices for DPM. Compare offline DPM-02 with stale DPM-03.',
+      },
+      officeAc: {
+        label: 'Office A/C on 2F',
+        desc: 'Compare a fault at AC-201 with an offline AC-203.',
+      },
+      cmdfailed: {
+        label: 'A/C command failure',
+        desc: 'Try a command on AC-201 to see a simulated failure. Control permission required.',
+      },
+      triage: {
+        label: 'Prioritise concurrent alarms',
+        desc: 'Compare AL-N2, AL-WWT, FM-3 and TH-203. Filter by Critical.',
+      },
+      repeatAlarm: {
+        label: 'Recurring alarms · Pareto',
+        desc: 'Open alarm trends, select 30 days and compare TH-203 with AC-206.',
+      },
       normal: {
         label: 'System normal',
         desc: 'Every device online, no alarms',
@@ -542,6 +578,11 @@ const en = {
     viewNetwork: 'View communication diagram',
   },
   scenario: {
+    allCases: 'All',
+    newCases: 'New cases',
+    restore: 'Normal mode',
+    noCases: 'No matching scenarios',
+    switchHint: 'Switching changes mock data and clears unsent commands. Alarm history is retained.',
     title: 'Test scenarios',
     hint: 'Simulate events — every page changes from the same data',
     note: 'Each scenario resets the previous one (one event at a time) · data lives in memory, sign out to start over',
